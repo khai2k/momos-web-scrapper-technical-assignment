@@ -1,0 +1,163 @@
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [url, setUrl] = useState('');
+  const [scrapedData, setScrapedData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleScrape = async () => {
+    if (!url) {
+      alert('Please enter a URL');
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    setScrapedData(null);
+
+    try {
+      const response = await fetch('http://localhost:3000/api/scrape', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Basic YWRtaW46cGFzc3dvcmQ='
+        },
+        body: JSON.stringify({
+          urls: [url]
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result = await response.json();
+      
+      if (result.success && result.results && result.results.length > 0) {
+        setScrapedData({
+          url: url,
+          timestamp: new Date().toLocaleString(),
+          data: result.results[0].data,
+          success: result.results[0].success
+        });
+      } else {
+        throw new Error('No data returned from scraping');
+      }
+    } catch (error) {
+      console.error('Scraping failed:', error);
+      setError(`Scraping failed: ${error.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>Momo's Web Scraper</h1>
+        <p>A simple React web scraping application</p>
+      </header>
+      
+      <main className="App-main">
+        <div className="scraper-container">
+          <div className="input-section">
+            <h2>Enter URL to Scrape</h2>
+            <div className="input-group">
+              <input
+                type="url"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://example.com"
+                className="url-input"
+              />
+              <button 
+                onClick={handleScrape}
+                disabled={loading}
+                className="scrape-button"
+              >
+                {loading ? 'Scraping...' : 'Scrape'}
+              </button>
+            </div>
+          </div>
+
+          {error && (
+            <div className="error-section">
+              <h2>Error</h2>
+              <div className="error-card">
+                <p>{error}</p>
+              </div>
+            </div>
+          )}
+
+          {scrapedData && (
+            <div className="results-section">
+              <h2>Scraped Data</h2>
+              <div className="result-card">
+                <h3>Scraping Results</h3>
+                <p><strong>URL:</strong> {scrapedData.url}</p>
+                <p><strong>Status:</strong> {scrapedData.success ? 'Success' : 'Failed'}</p>
+                <p><strong>Scraped at:</strong> {scrapedData.timestamp}</p>
+                
+                {scrapedData.data && (
+                  <div className="data-sections">
+                    {scrapedData.data.images && scrapedData.data.images.length > 0 && (
+                      <div className="images-section">
+                        <h4>Images Found ({scrapedData.data.images.length})</h4>
+                        <div className="images-grid">
+                          {scrapedData.data.images.slice(0, 12).map((image, index) => (
+                            <div key={index} className="image-item">
+                              <img 
+                                src={image.url} 
+                                alt={image.alt || 'Scraped image'} 
+                                title={image.title}
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                }}
+                              />
+                              {image.alt && <p className="image-caption">{image.alt}</p>}
+                            </div>
+                          ))}
+                        </div>
+                        {scrapedData.data.images.length > 12 && (
+                          <p className="more-items">... and {scrapedData.data.images.length - 12} more images</p>
+                        )}
+                      </div>
+                    )}
+
+                    {scrapedData.data.videos && scrapedData.data.videos.length > 0 && (
+                      <div className="videos-section">
+                        <h4>Videos Found ({scrapedData.data.videos.length})</h4>
+                        <div className="videos-list">
+                          {scrapedData.data.videos.slice(0, 5).map((video, index) => (
+                            <div key={index} className="video-item">
+                              <video 
+                                controls 
+                                preload="metadata"
+                                poster={video.poster}
+                              >
+                                <source src={video.url} type={video.type} />
+                                Your browser does not support the video tag.
+                              </video>
+                              <p className="video-info">Type: {video.type}</p>
+                            </div>
+                          ))}
+                        </div>
+                        {scrapedData.data.videos.length > 5 && (
+                          <p className="more-items">... and {scrapedData.data.videos.length - 5} more videos</p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;
