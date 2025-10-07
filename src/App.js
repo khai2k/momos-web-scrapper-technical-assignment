@@ -22,6 +22,9 @@ function App() {
     setScrapedData(null);
 
     try {
+      // Record start time for response time calculation
+      const startTime = performance.now();
+      
       const response = await fetch(`${API_URL}/api/scrape`, {
         method: 'POST',
         headers: {
@@ -32,6 +35,10 @@ function App() {
           urls: [url]
         })
       });
+
+      // Calculate response time
+      const endTime = performance.now();
+      const responseTime = Math.round(endTime - startTime);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -44,7 +51,9 @@ function App() {
           url: url,
           timestamp: new Date().toLocaleString(),
           data: result.results[0].data,
-          success: result.results[0].success
+          success: result.results[0].success,
+          responseTime: responseTime,
+          cacheStats: result.cacheStats || null
         });
       } else {
         throw new Error('No data returned from scraping');
@@ -111,6 +120,22 @@ function App() {
                       <p><strong>URL:</strong> {scrapedData.url}</p>
                       <p><strong>Status:</strong> {scrapedData.success ? 'Success' : 'Failed'}</p>
                       <p><strong>Scraped at:</strong> {scrapedData.timestamp}</p>
+                      <p><strong>Response Time:</strong> {scrapedData.responseTime}ms</p>
+                      
+                      {scrapedData.cacheStats && (
+                        <div className="cache-info">
+                          <h4>Cache Information</h4>
+                          <div className="cache-stats">
+                            <p><strong>Cache Hit Rate:</strong> {scrapedData.cacheStats.cacheHitRate}%</p>
+                            <p><strong>Total Requests:</strong> {scrapedData.cacheStats.totalRequests}</p>
+                            <p><strong>Cached Requests:</strong> {scrapedData.cacheStats.cachedRequests}</p>
+                            <p><strong>Fresh Requests:</strong> {scrapedData.cacheStats.freshRequests}</p>
+                            <div className={`cache-status ${scrapedData.cacheStats.cachedRequests > 0 ? 'cache-hit' : 'cache-miss'}`}>
+                              {scrapedData.cacheStats.cachedRequests > 0 ? '📦 Data served from cache' : '🔄 Fresh data fetched'}
+                            </div>
+                          </div>
+                        </div>
+                      )}
                       
                       {scrapedData.data && (
                         <div className="data-sections">
