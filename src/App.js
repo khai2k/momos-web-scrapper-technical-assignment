@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import Assets from './Assets';
+import Pages from './Pages';
 
 function App() {
   const [url, setUrl] = useState('');
@@ -64,6 +65,7 @@ function App() {
           <nav className="App-nav">
             <Link to="/" className="nav-link">Scraper</Link>
             <Link to="/assets" className="nav-link">Assets Browser</Link>
+            <Link to="/pages" className="nav-link">Pages Browser</Link>
           </nav>
         </header>
       
@@ -167,6 +169,7 @@ function App() {
             </main>
           } />
           <Route path="/assets" element={<Assets />} />
+          <Route path="/pages" element={<Pages />} />
         </Routes>
       </div>
     </Router>
