@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Pages.css';
+import { API_URL } from './config';
 
 function Pages() {
   const [pages, setPages] = useState([]);
@@ -26,7 +27,7 @@ function Pages() {
         ...(filterParams.search && { search: filterParams.search })
       });
 
-      const response = await fetch(`http://localhost:3000/api/pages?${queryParams}`, {
+      const response = await fetch(`${API_URL}/api/pages?${queryParams}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

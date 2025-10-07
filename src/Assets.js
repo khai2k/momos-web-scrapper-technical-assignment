@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Assets.css';
+import { API_URL } from './config';
 
 function Assets() {
   const [assets, setAssets] = useState([]);
@@ -30,7 +31,7 @@ function Assets() {
         ...(filterParams.scrapedPageId && { scrapedPageId: filterParams.scrapedPageId })
       });
 
-      const response = await fetch(`http://localhost:3000/api/assets?${queryParams}`, {
+      const response = await fetch(`${API_URL}/api/assets?${queryParams}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

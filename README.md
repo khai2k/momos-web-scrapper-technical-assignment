@@ -9,6 +9,9 @@ A simple React web scraping application with a modern, responsive UI.
 - Responsive design that works on mobile and desktop
 - Loading states and error handling
 - Beautiful card-based results display
+- Assets Browser with filtering and pagination
+- Pages Browser with asset previews
+- Environment-based API configuration
 
 ## Getting Started
 
@@ -26,6 +29,20 @@ A simple React web scraping application with a modern, responsive UI.
 ```bash
 npm install
 ```
+
+### Environment Configuration
+
+Create a `.env.local` file in the root directory with your API configuration:
+
+```bash
+# API Configuration
+REACT_APP_API_URL=http://localhost:3000
+
+# Example for production
+# REACT_APP_API_URL=https://your-api-domain.com
+```
+
+**Note**: The app will default to `http://localhost:3000` if no environment variable is set.
 
 ### Running the Application
 
@@ -54,13 +71,30 @@ momos-web-scrapper/
 ├── public/
 │   └── index.html          # Main HTML template
 ├── src/
-│   ├── App.js              # Main React component
-│   ├── App.css             # Component styles
+│   ├── App.js              # Main React component with routing
+│   ├── App.css             # Main component styles
+│   ├── Assets.js           # Assets Browser component
+│   ├── Assets.css          # Assets Browser styles
+│   ├── Pages.js            # Pages Browser component
+│   ├── Pages.css           # Pages Browser styles
+│   ├── config.js           # API configuration
 │   ├── index.js            # Application entry point
 │   └── index.css           # Global styles
 ├── package.json            # Dependencies and scripts
 └── README.md              # This file
 ```
+
+## API Integration
+
+The application integrates with your scraping API endpoints:
+
+- **Scraping**: `POST /api/scrape` - Scrape URLs for images and videos
+- **Assets**: `GET /api/assets` - Browse and filter scraped assets
+- **Pages**: `GET /api/pages` - Browse scraped pages with their assets
+
+### Environment Variables
+
+- `REACT_APP_API_URL`: Base URL for your API (defaults to `http://localhost:3000`)
 
 ## Customization
 
@@ -73,6 +107,7 @@ The current implementation includes a mock scraping function. To implement actua
 ## Technologies Used
 
 - React 18
+- React Router DOM
 - Create React App
 - CSS3 with modern features (gradients, backdrop-filter, etc.)
 - Responsive design principles

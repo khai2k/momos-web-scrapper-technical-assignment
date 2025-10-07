@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import Assets from './Assets';
 import Pages from './Pages';
+import { API_URL } from './config';
 
 function App() {
   const [url, setUrl] = useState('');
@@ -21,7 +22,7 @@ function App() {
     setScrapedData(null);
 
     try {
-      const response = await fetch('http://localhost:3000/api/scrape', {
+      const response = await fetch(`${API_URL}/api/scrape`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
