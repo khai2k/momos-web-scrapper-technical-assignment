@@ -88,11 +88,12 @@ function Assets() {
         <div key={asset.id} className="asset-item image-asset">
           <img 
             src={asset.asset_url} 
-            alt={asset.alt_text || 'Asset image'} 
-            title={asset.alt_text}
+            alt={asset.alt_text || `Asset image from page ${asset.scraped_page_id}`} 
+            title={asset.alt_text || `Asset from page ${asset.scraped_page_id}`}
             onError={(e) => {
               e.target.style.display = 'none';
             }}
+            loading="lazy"
           />
           <div className="asset-info">
             <h4>{asset.alt_text || 'Untitled'}</h4>
@@ -156,12 +157,12 @@ function Assets() {
 
   return (
     <div className="Assets">
-      <header className="Assets-header">
-        <h1>Asset Browser</h1>
+      <header className="Assets-header" role="banner">
+        <h2>Asset Browser</h2>
         <p>Browse and filter scraped assets with pagination</p>
       </header>
       
-      <main className="Assets-main">
+      <main className="Assets-main" role="main">
         <div className="assets-container">
           {/* Filters Section */}
           <div className="filters-section">

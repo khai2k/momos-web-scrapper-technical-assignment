@@ -8,13 +8,13 @@
 
 .Assets-header {
   padding: 2rem 1rem;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   text-align: center;
 }
 
-.Assets-header h1 {
+.Assets-header h2 {
   margin: 0 0 0.5rem 0;
   font-size: 2.5rem;
   font-weight: 700;

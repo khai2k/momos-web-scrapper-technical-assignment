@@ -69,10 +69,10 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <header className="App-header">
+        <header className="App-header" role="banner">
           <h1>Momo's Web Scraper</h1>
           <p>A simple React web scraping application</p>
-          <nav className="App-nav">
+          <nav className="App-nav" role="navigation" aria-label="Main navigation">
             <Link to="/" className="nav-link">Scraper</Link>
             <Link to="/assets" className="nav-link">Assets Browser</Link>
             <Link to="/pages" className="nav-link">Pages Browser</Link>
@@ -81,26 +81,33 @@ function App() {
       
         <Routes>
           <Route path="/" element={
-            <main className="App-main">
-              <div className="scraper-container">
+            <main className="App-main" role="main">
+              <section className="scraper-container" aria-labelledby="scraper-heading">
                 <div className="input-section">
-                  <h2>Enter URL to Scrape</h2>
-                  <div className="input-group">
-                    <input
-                      type="url"
-                      value={url}
-                      onChange={(e) => setUrl(e.target.value)}
-                      placeholder="https://example.com"
-                      className="url-input"
-                    />
-                    <button 
-                      onClick={handleScrape}
-                      disabled={loading}
-                      className="scrape-button"
-                    >
-                      {loading ? 'Scraping...' : 'Scrape'}
-                    </button>
-                  </div>
+                  <h2 id="scraper-heading">Enter URL to Scrape</h2>
+                  <form onSubmit={(e) => { e.preventDefault(); handleScrape(); }} className="scraper-form">
+                    <div className="input-group">
+                      <label htmlFor="url-input" className="url-label">Website URL:</label>
+                      <input
+                        id="url-input"
+                        type="url"
+                        value={url}
+                        onChange={(e) => setUrl(e.target.value)}
+                        placeholder="https://example.com"
+                        className="url-input"
+                        aria-label="Enter website URL to scrape"
+                        required
+                      />
+                      <button 
+                        type="submit"
+                        disabled={loading}
+                        className="scrape-button"
+                        aria-describedby="scraper-description"
+                      >
+                        {loading ? 'Scraping...' : 'Scrape'}
+                      </button>
+                    </div>
+                  </form>
                 </div>
 
                 {error && (
@@ -147,11 +154,12 @@ function App() {
                                   <div key={index} className="image-item">
                                     <img 
                                       src={image.url} 
-                                      alt={image.alt || 'Scraped image'} 
-                                      title={image.title}
+                                      alt={image.alt || `Scraped image ${index + 1} from ${scrapedData.url}`} 
+                                      title={image.title || `Image ${index + 1}`}
                                       onError={(e) => {
                                         e.target.style.display = 'none';
                                       }}
+                                      loading="lazy"
                                     />
                                     {image.alt && <p className="image-caption">{image.alt}</p>}
                                   </div>
@@ -191,7 +199,7 @@ function App() {
                     </div>
                   </div>
                 )}
-              </div>
+              </section>
             </main>
           } />
           <Route path="/assets" element={<Assets />} />

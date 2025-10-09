@@ -93,7 +93,12 @@ function Pages() {
               <p className="page-description">{page.description}</p>
             )}
             <div className="page-meta">
-              <span className={`status ${page.success ? 'success' : 'failed'}`}>
+              <span 
+                className={`status ${page.success ? 'success' : 'failed'}`}
+                role="status"
+                aria-label={page.success ? 'Scraping completed successfully' : 'Scraping failed'}
+                title={page.success ? 'This page was scraped successfully' : 'This page scraping failed'}
+              >
                 {page.success ? 'Success' : 'Failed'}
               </span>
               <span className="page-id">ID: {page.id}</span>
@@ -133,11 +138,12 @@ function Pages() {
                 <div key={asset.id} className="asset-preview">
                   <img 
                     src={asset.asset_url} 
-                    alt={asset.alt_text || 'Asset preview'} 
-                    title={asset.alt_text}
+                    alt={asset.alt_text || `Asset preview from ${page.title}`} 
+                    title={asset.alt_text || `Asset from ${page.title}`}
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
+                    loading="lazy"
                   />
                   {asset.alt_text && (
                     <p className="asset-alt">{asset.alt_text}</p>
@@ -173,12 +179,12 @@ function Pages() {
 
   return (
     <div className="Pages">
-      <header className="Pages-header">
-        <h1>Pages Browser</h1>
+      <header className="Pages-header" role="banner">
+        <h2>Pages Browser</h2>
         <p>Browse scraped pages with their assets</p>
       </header>
       
-      <main className="Pages-main">
+      <main className="Pages-main" role="main">
         <div className="pages-container">
           {/* Filters Section */}
           <div className="filters-section">

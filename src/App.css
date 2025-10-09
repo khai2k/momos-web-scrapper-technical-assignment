@@ -9,7 +9,7 @@
 
 .App-header {
   padding: 2rem 1rem;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
@@ -40,7 +40,7 @@
 
 .nav-link {
   padding: 0.75rem 1.5rem;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.3);
   color: white;
   text-decoration: none;
   border-radius: 8px;
@@ -50,7 +50,7 @@
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.5);
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -86,10 +86,23 @@
 
 .input-group {
   display: flex;
-  gap: 1.5rem;
+  flex-direction: column;
+  gap: 1rem;
   margin-bottom: 3rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+}
+
+.scraper-form {
+  width: 100%;
+  max-width: 600px;
+}
+
+.url-label {
+  font-weight: 600;
+  color: #ffd700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
 }
 
 .url-input {
