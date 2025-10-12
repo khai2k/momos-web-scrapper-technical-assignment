@@ -17,7 +17,7 @@ A simple React web scraping application with a modern, responsive UI.
 
 ### Prerequisites
 
-- Node.js (version 14 or higher)
+- Node.js (version 18 or higher)
 - npm or yarn
 
 ### Installation
