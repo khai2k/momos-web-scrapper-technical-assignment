@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  momos-web-scrapper:
+    build: .
+    ports:
+      - "3000:80"
+    container_name: momos-web-scrapper
+    restart: unless-stopped
